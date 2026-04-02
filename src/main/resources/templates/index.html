@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Campus Starter</title>
+    <link rel="stylesheet" th:href="@{/css/campus.css}">
+</head>
+<body>
+<div class="container">
+    <header class="hero">
+        <div>
+            <p class="eyebrow">Chapter 2 Flow Starter</p>
+            <h1>Campus 骨架应用（流程版）</h1>
+            <p class="lead">本工程用于第2章实验：教师已完成公告域示范；学生需要继续完成“申请提交—评审—退回—再次提交—通过”的建模与骨架实现，并在此基础上扩展一个具体校园事项场景。</p>
+        </div>
+        <nav class="quick-links">
+            <a href="/demo/announcement">公告域示范</a>
+            <a href="/demo/request">申请流程示范</a>
+            <a href="/demo/model">模块总览</a>
+            <a href="/student/scenario">学生场景</a>
+        </nav>
+    </header>
+
+    <section>
+        <h2>课程骨架总览</h2>
+        <div class="grid grid-3">
+            <article class="card" th:each="card : ${moduleCards}">
+                <h3 th:text="${card.name}">module</h3>
+                <p th:text="${card.goal}">goal</p>
+                <span class="badge" th:text="${card.status}">status</span>
+            </article>
+        </div>
+    </section>
+
+    <section class="two-col">
+        <article class="panel">
+            <h3>教师已提供</h3>
+            <ul>
+                <li>公告域完整落地示范</li>
+                <li>申请域最小状态机与流程按钮</li>
+                <li>首页、模型总览页与展示模板</li>
+                <li>需求说明与结构说明文档模板</li>
+            </ul>
+        </article>
+        <article class="panel">
+            <h3>学生本章完成</h3>
+            <ul>
+                <li>围绕申请提交与评审流程补全 request 聚合行为</li>
+                <li>为本组场景重命名或扩展领域语义方法</li>
+                <li>将处理记录与状态推进结果真正展示到页面</li>
+                <li>补全文档与 Git 过程记录</li>
+            </ul>
+        </article>
+    </section>
+</div>
+</body>
+</html>

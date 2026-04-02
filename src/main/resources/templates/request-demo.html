@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>申请流程示范页</title>
+    <link rel="stylesheet" th:href="@{/css/campus.css}">
+</head>
+<body>
+<div class="container">
+    <a class="back-link" href="/">← 返回首页</a>
+    <h1>申请流程示范页</h1>
+    <p class="lead">本页不再只展示静态状态值，而是给出第2章最小流程闭环：提交、开始处理、退回补充、再次提交、审核通过。学生后续应将这些动作替换为本组事项更贴切的业务表达，并补足处理记录说明。</p>
+
+    <div class="flash" th:if="${message}" th:text="${message}">message</div>
+
+    <div class="grid grid-2">
+        <article class="card" th:each="item : ${requests}">
+            <div class="card-header">
+                <h3 th:text="${item.requestType.label}">request type</h3>
+                <span class="badge" th:text="${item.status}">status</span>
+            </div>
+            <p th:text="${item.content}">content</p>
+            <p class="meta">申请人：<span th:text="${item.applicantId}"></span></p>
+            <p class="meta">申请编号：<span th:text="${item.id}"></span></p>
+            <p class="meta">当前提示：<span th:text="${item.currentHint()}"></span></p>
+            <p class="meta">处理记录条数：<span th:text="${#lists.size(item.processRecords)}"></span></p>
+
+            <div class="actions">
+                <form th:action="@{'/demo/request/' + ${item.id} + '/submit'}" method="post">
+                    <button type="submit" th:disabled="${!item.canSubmit()}">提交</button>
+                </form>
+                <form th:action="@{'/demo/request/' + ${item.id} + '/start-processing'}" method="post">
+                    <button type="submit" th:disabled="${!item.canStartProcessing()}">开始处理</button>
+                </form>
+                <form th:action="@{'/demo/request/' + ${item.id} + '/return'}" method="post">
+                    <button type="submit" th:disabled="${!item.canReturnForMoreInfo()}">退回补充</button>
+                </form>
+                <form th:action="@{'/demo/request/' + ${item.id} + '/resubmit'}" method="post">
+                    <button type="submit" th:disabled="${!item.canResubmit()}">再次提交</button>
+                </form>
+                <form th:action="@{'/demo/request/' + ${item.id} + '/approve'}" method="post">
+                    <button type="submit" th:disabled="${!item.canApprove()}">审核通过</button>
+                </form>
+            </div>
+
+            <details class="mt-16">
+                <summary>查看处理记录</summary>
+                <ul class="timeline">
+                    <li th:each="record : ${item.processRecords}">
+                        <strong th:text="${record.action}">action</strong>
+                        <span th:text="${record.comment}">comment</span>
+                    </li>
+                </ul>
+            </details>
+        </article>
+    </div>
+
+    <section class="panel mt-24">
+        <h3>学生任务提示</h3>
+        <ol>
+            <li th:each="todo : ${studentTodo}" th:text="${todo}">todo</li>
+        </ol>
+    </section>
+</div>
+</body>
+</html>

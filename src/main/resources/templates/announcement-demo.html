@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>公告域示范</title>
+    <link rel="stylesheet" th:href="@{/css/campus.css}">
+</head>
+<body>
+<div class="container">
+    <a class="back-link" href="/">← 返回首页</a>
+    <h1>公告域示范页</h1>
+    <p class="lead">本页展示教师已实现的 announcement 域，供学生参考“从需求到对象，再到展示页”的最小落地方式。</p>
+
+    <div class="grid grid-2">
+        <article class="card" th:each="item : ${announcements}">
+            <div class="card-header">
+                <h3 th:text="${item.title}">title</h3>
+                <span class="badge" th:text="${item.audienceScope.label}">scope</span>
+            </div>
+            <p th:text="${item.content}">content</p>
+            <p class="meta">发布者：<span th:text="${item.publisherId}"></span></p>
+            <p class="meta">发布时间：<span th:text="${#temporals.format(item.publishAt, 'yyyy-MM-dd HH:mm')}"></span></p>
+            <p class="meta">当前是否可见：<strong th:text="${item.isVisibleAt(now)}"></strong></p>
+        </article>
+    </div>
+
+    <section class="panel mt-24">
+        <h3>你应当从本页看到什么</h3>
+        <ul>
+            <li><code>Announcement</code> 不是数据库表占位，而是围绕“发布/查看”持续存在的业务对象。</li>
+            <li><code>AudienceScope</code> 与 <code>publishAt</code> 都是业务语义，而不是装饰字段。</li>
+            <li>第2章先追求对象与边界清楚，再进入接口与持久化。</li>
+        </ul>
+    </section>
+</div>
+</body>
+</html>

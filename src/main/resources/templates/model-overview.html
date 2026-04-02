@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>模块与对象总览</title>
+    <link rel="stylesheet" th:href="@{/css/campus.css}">
+</head>
+<body>
+<div class="container">
+    <a class="back-link" href="/">← 返回首页</a>
+    <h1>模块与对象总览页</h1>
+    <p class="lead">本页用于帮助学生理解第2章的两个不同教学任务：公告域负责完整落地示范，申请域负责流程状态与聚合行为表达。</p>
+
+    <section class="grid grid-2">
+        <article class="panel">
+            <h3>announcement 模块</h3>
+            <ul>
+                <li>核心对象：<code>Announcement</code></li>
+                <li>关键语义：发布时间、可见范围、当前是否可见</li>
+                <li>页面职责：让学生看到“对象 + 业务判断 + 展示”的最小闭环</li>
+            </ul>
+        </article>
+        <article class="panel">
+            <h3>request 模块</h3>
+            <ul>
+                <li>聚合根：<code>ServiceRequest</code></li>
+                <li>相关对象：<code>Attachment</code>、<code>ProcessRecord</code>、<code>ApplicationStatus</code></li>
+                <li>关键语义：状态不能被随意修改，只能由具体业务动作触发</li>
+            </ul>
+        </article>
+    </section>
+
+    <section class="panel mt-24">
+        <h3>当前阶段建议写入 <code>docs/architecture.md</code> 的判断</h3>
+        <ol>
+            <li><code>announcement</code> 模块不得直接依赖 <code>request</code> 模块实现类。</li>
+            <li><code>request</code> 模块不得直接依赖 <code>announcement</code> 模块实现类。</li>
+            <li>真正需要跨模块复用的类型才进入 <code>shared</code>，不能因为“以后可能会用”而提前公共化。</li>
+            <li>当前阶段以 <code>ServiceRequest</code> 作为申请域聚合根，状态推进在领域层表达。</li>
+        </ol>
+    </section>
+</div>
+</body>
+</html>
