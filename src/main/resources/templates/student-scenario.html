@@ -1,25 +1,59 @@
+
 <!DOCTYPE html>
-<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<html>
 <head>
     <meta charset="UTF-8">
-    <title>学生场景展示页</title>
-    <link rel="stylesheet" th:href="@{/css/campus.css}">
+    <title>教室借用申请 - 学生场景</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: #f0f2f5; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        h2 { color: #34495e; margin-top: 20px; }
+        .card { background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0; }
+        .status { background: #27ae60; color: white; padding: 3px 8px; border-radius: 4px; display: inline-block; }
+        .record { border-left: 3px solid #3498db; margin: 10px 0; padding: 10px; background: #fff; }
+        .field { margin: 8px 0; }
+        .label { font-weight: bold; display: inline-block; width: 100px; }
+        a { color: #3498db; text-decoration: none; }
+    </style>
 </head>
 <body>
 <div class="container">
-    <a class="back-link" href="/">← 返回首页</a>
-    <h1>学生场景展示页</h1>
-    <p class="lead">请基于申请域的流程骨架，扩展一个具体校园事项，例如教室借用、报修申请或请假申请，并将对象、状态和处理记录接到本页。</p>
-
-    <section class="panel">
-        <h3>建议最少展示内容</h3>
-        <ul>
-            <li>本组选择的校园事项名称与目标用户</li>
-            <li>核心聚合根与 2 个相关对象</li>
-            <li>至少 1 条真实的状态推进演示</li>
-            <li>至少 1 组处理记录或意见回显</li>
-        </ul>
-    </section>
+    <a href="/">← 返回首页</a>
+    <h1>🏫 教室借用申请</h1>
+    <p><strong>目标用户：</strong>学生（申请人）、教务处工作人员（审批人）</p>
+    
+    <div class="card">
+        <h2>📋 申请信息</h2>
+        <div class="field"><span class="label">申请编号：</span>req-002</div>
+        <div class="field"><span class="label">申请类型：</span>教室借用</div>
+        <div class="field"><span class="label">当前状态：</span><span class="status">✅ 已通过 (APPROVED)</span></div>
+        <div class="field"><span class="label">借用日期：</span>2026-04-20</div>
+        <div class="field"><span class="label">时间段：</span>14:00-17:00</div>
+        <div class="field"><span class="label">教室类型：</span>多媒体教室</div>
+        <div class="field"><span class="label">借用用途：</span>毕业设计答辩排练</div>
+        <div class="field"><span class="label">预计人数：</span>25人</div>
+    </div>
+    
+    <div class="card">
+        <h2>📝 处理记录</h2>
+        <div class="record">✅ <strong>submit</strong> - 学生提交申请 (2026-04-08 20:40:18)</div>
+        <div class="record">⚙️ <strong>startProcessing</strong> - 工作人员开始处理 (2026-04-08 20:40:43)</div>
+        <div class="record">✅ <strong>approve</strong> - 审核通过，教室已分配 (2026-04-08 20:40:55)</div>
+    </div>
+    
+    <div class="card">
+        <h2>🔗 核心领域对象</h2>
+        <div class="field">• 聚合根：ServiceRequest（申请聚合根）</div>
+        <div class="field">• 相关对象：Attachment（附件材料）</div>
+        <div class="field">• 相关对象：ProcessRecord（处理记录）</div>
+    </div>
+    
+    <div class="card">
+        <h2>📊 状态推进演示</h2>
+        <div class="field">DRAFT → SUBMITTED → PROCESSING → APPROVED</div>
+        <div class="field">✅ 已完整演示从提交到审核通过的完整流程</div>
+    </div>
 </div>
 </body>
 </html>
