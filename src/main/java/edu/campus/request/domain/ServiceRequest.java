@@ -14,13 +14,29 @@ public class ServiceRequest {
     private ApplicationStatus status;
     private final List<Attachment> attachments = new ArrayList<>();
     private final List<ProcessRecord> processRecords = new ArrayList<>();
+    
+    // ========== 教室借用申请特定字段 ==========
+    private String borrowDate;        // 借用日期
+    private String timeSlot;          // 时间段
+    private String classroomType;     // 教室类型
+    private String purpose;           // 借用用途
+    private Integer expectedParticipants; // 预计参与人数
+    // =====================================
 
-    public ServiceRequest(String id, RequestType requestType, String applicantId, String content, ApplicationStatus status) {
+    // 完整构造函数（10个参数）
+    public ServiceRequest(String id, RequestType requestType, String applicantId, String content, 
+                          ApplicationStatus status, String borrowDate, String timeSlot, 
+                          String classroomType, String purpose, Integer expectedParticipants) {
         this.id = Objects.requireNonNull(id);
         this.requestType = Objects.requireNonNull(requestType);
         this.applicantId = Objects.requireNonNull(applicantId);
         this.content = Objects.requireNonNull(content);
         this.status = Objects.requireNonNull(status);
+        this.borrowDate = borrowDate;
+        this.timeSlot = timeSlot;
+        this.classroomType = classroomType;
+        this.purpose = purpose;
+        this.expectedParticipants = expectedParticipants;
     }
 
     /**
@@ -31,6 +47,15 @@ public class ServiceRequest {
     }
 
     public void submit(String actorId) {
+        // 教室借用申请的特定验证
+        if (requestType == RequestType.CLASSROOM_BORROW) {
+            if (borrowDate == null || borrowDate.trim().isEmpty()) {
+                throw new IllegalStateException("请选择借用日期");
+            }
+            if (purpose == null || purpose.trim().isEmpty()) {
+                throw new IllegalStateException("请填写借用用途");
+            }
+        }
         transitTo(ApplicationStatus.SUBMITTED);
         processRecords.add(new ProcessRecord(actorId, "submit", "学生提交申请", LocalDateTime.now()));
     }
@@ -85,4 +110,20 @@ public class ServiceRequest {
     public ApplicationStatus getStatus() { return status; }
     public List<Attachment> getAttachments() { return List.copyOf(attachments); }
     public List<ProcessRecord> getProcessRecords() { return List.copyOf(processRecords); }
+    
+    // ========== 教室借用字段的 Getters and Setters ==========
+    public String getBorrowDate() { return borrowDate; }
+    public void setBorrowDate(String borrowDate) { this.borrowDate = borrowDate; }
+    
+    public String getTimeSlot() { return timeSlot; }
+    public void setTimeSlot(String timeSlot) { this.timeSlot = timeSlot; }
+    
+    public String getClassroomType() { return classroomType; }
+    public void setClassroomType(String classroomType) { this.classroomType = classroomType; }
+    
+    public String getPurpose() { return purpose; }
+    public void setPurpose(String purpose) { this.purpose = purpose; }
+    
+    public Integer getExpectedParticipants() { return expectedParticipants; }
+    public void setExpectedParticipants(Integer expectedParticipants) { this.expectedParticipants = expectedParticipants; }
 }

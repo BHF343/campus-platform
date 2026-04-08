@@ -37,13 +37,26 @@ public final class DemoDataFactory {
     }
 
     public static List<ServiceRequest> requestTemplatesForStudentsToImplement() {
-        ServiceRequest draft = new ServiceRequest("req-001", RequestType.DORM_REPAIR, "student-01", "空调无法启动", ApplicationStatus.DRAFT);
+        // 宿舍报修申请（不需要教室借用字段，传入null或默认值）
+        ServiceRequest draft = new ServiceRequest(
+            "req-001", RequestType.DORM_REPAIR, "student-01", "空调无法启动", 
+            ApplicationStatus.DRAFT, null, null, null, null, null
+        );
         draft.addAttachment(new Attachment("repair-photo.jpg", "image/jpeg"));
 
-        ServiceRequest returned = new ServiceRequest("req-002", RequestType.CLASSROOM_BORROW, "student-02", "申请周末答辩排练教室", ApplicationStatus.RETURNED);
+        // 教室借用申请（需要填写教室借用字段）
+        ServiceRequest returned = new ServiceRequest(
+            "req-002", RequestType.CLASSROOM_BORROW, "student-02", "申请周末答辩排练教室", 
+            ApplicationStatus.RETURNED, "2026-04-15", "14:00-17:00", "多媒体教室", 
+            "毕业设计答辩排练", 30
+        );
         returned.addAttachment(new Attachment("plan.pdf", "application/pdf"));
 
-        ServiceRequest processing = new ServiceRequest("req-003", RequestType.LEAVE_REQUEST, "student-03", "申请参加竞赛请假半天", ApplicationStatus.PROCESSING);
+        // 请假申请（不需要教室借用字段，传入null或默认值）
+        ServiceRequest processing = new ServiceRequest(
+            "req-003", RequestType.LEAVE_REQUEST, "student-03", "申请参加竞赛请假半天", 
+            ApplicationStatus.PROCESSING, null, null, null, null, null
+        );
         processing.addAttachment(new Attachment("competition-notice.pdf", "application/pdf"));
 
         return List.of(draft, returned, processing);
