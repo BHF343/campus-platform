@@ -1,17 +1,28 @@
 package edu.campus.announcement.domain;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.Objects;
 
+@Entity
+@Table(name = "announcement")
 public class Announcement {
 
-    private final String id;
+    @Id
+    private String id;
     private String title;
     private String content;
-    private final String publisherId;
+    private String publisherId;
+    
+    @Enumerated(EnumType.STRING)
     private AudienceScope audienceScope;
+    
     private LocalDateTime publishAt;
+    
+    @Enumerated(EnumType.STRING)
     private AnnouncementStatus status;
+
+    protected Announcement() {}
 
     public Announcement(String id,
                         String title,
@@ -49,4 +60,12 @@ public class Announcement {
     public AudienceScope getAudienceScope() { return audienceScope; }
     public LocalDateTime getPublishAt() { return publishAt; }
     public AnnouncementStatus getStatus() { return status; }
+
+    public void setId(String id) { this.id = id; }
+    public void setTitle(String title) { this.title = title; }
+    public void setContent(String content) { this.content = content; }
+    public void setPublisherId(String publisherId) { this.publisherId = publisherId; }
+    public void setAudienceScope(AudienceScope audienceScope) { this.audienceScope = audienceScope; }
+    public void setPublishAt(LocalDateTime publishAt) { this.publishAt = publishAt; }
+    public void setStatus(AnnouncementStatus status) { this.status = status; }
 }

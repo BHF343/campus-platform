@@ -1,19 +1,34 @@
 package edu.campus.request.domain;
 
+import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+@Entity
+@Table(name = "service_request")
 public class ServiceRequest {
 
-    private final String id;
-    private final RequestType requestType;
-    private final String applicantId;
-    private final String content;
+    @Id
+    private String id;
+    
+    @Enumerated(EnumType.STRING)
+    private RequestType requestType;
+    
+    private String applicantId;
+    private String content;
+    
+    @Enumerated(EnumType.STRING)
     private ApplicationStatus status;
-    private final List<Attachment> attachments = new ArrayList<>();
-    private final List<ProcessRecord> processRecords = new ArrayList<>();
+    
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name = "request_id")
+    private List<Attachment> attachments = new ArrayList<>();
+    
+    @OneToMany(cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    @JoinColumn(name = "request_id")
+    private List<ProcessRecord> processRecords = new ArrayList<>();
     
     // ========== 教室借用申请特定字段 ==========
     private String borrowDate;        // 借用日期
@@ -23,6 +38,9 @@ public class ServiceRequest {
     private Integer expectedParticipants; // 预计参与人数
     // =====================================
 
+    // JPA 要求无参构造函数
+    protected ServiceRequest() {}
+    
     // 完整构造函数（10个参数）
     public ServiceRequest(String id, RequestType requestType, String applicantId, String content, 
                           ApplicationStatus status, String borrowDate, String timeSlot, 
@@ -103,6 +121,7 @@ public class ServiceRequest {
         };
     }
 
+    // ========== Getters ==========
     public String getId() { return id; }
     public RequestType getRequestType() { return requestType; }
     public String getApplicantId() { return applicantId; }
